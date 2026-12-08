@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "Dehn-Tagebuch",
   "short_name": "Dehnen",
   "description": "Tägliches Dehnen mit Stoppuhr, Sätzen und Kalender.",
@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fbf7f2",
-  "theme_color": "#ff5a1f",
+  "background_color": "#1a0b2e",
+  "theme_color": "#1a0b2e",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

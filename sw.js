@@ -1,6 +1,6 @@
-// Offline-Speicher für das Dehn-Tagebuch.
+﻿// Offline-Speicher für das Dehn-Tagebuch.
 // Bei Änderungen an den App-Dateien die Versionsnummer erhöhen.
-const CACHE = 'dehn-v1';
+const CACHE = 'dehn-v2';
 const FILES = [
   './',
   'index.html',

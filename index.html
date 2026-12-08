@@ -5,120 +5,166 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dehn-Tagebuch</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#ff5a1f">
+<meta name="theme-color" content="#1a0b2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dehnen">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik+Mono+One&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: kurz, motivierend, wie ein Trainer am Mattenrand
-   IDEA: ein Trainingsheft – oben die Stoppuhr, darunter die Satzliste, hinten der Kalender
-   PICTURE: großer Stoppuhr-Ring in Orange, der sich pro Satz füllt
-   COLOUR and TYPE: Orange #ff5a1f dominant, Tinte #1b1530, Akzent Gelb #ffd23f; Archivo 800/900
-   LAYOUT: eine Spalte, max 560px, Stoppuhr oben, Sätze, Kalender, Statistik */
-:root{color-scheme:light dark;
---bg:light-dark(#fbf7f2,#14101f);--ink:light-dark(#1b1530,#f4efe8);--mute:light-dark(#6d6577,#a59cb3);
---card:light-dark(#ffffff,#1f1930);--line:light-dark(#ebe3d9,#2f2742);
---or:#ff5a1f;--or2:light-dark(#ffe3d6,#3a1f1a);--yl:#ffd23f;--ok:#1f9d6b;--no:light-dark(#d9d2c8,#3a3150)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: Berliner Schnauze, kurz und frech: "Jut jemacht!"
+   IDEA: Oldschool-Street-Poster der frühen 2000er: Sonnenuntergang über Plattenbau und Fernsehturm, Sticker auf Laternenmast
+   PICTURE: Stoppuhr-HUD vor einer Berliner Skyline im Abendrot
+   COLOUR and TYPE: Nachtlila #1a0b2e, Abendrot Pink #ff2e88 → Orange #ff8a2b, Akzent Säuregelb #ffe14d; Bungee + Rubik Mono One + Rubik
+   LAYOUT: eine Spalte, max 560px; Szene oben, Sticker-Knöpfe, Karten mit hartem Schlagschatten */
+:root{color-scheme:dark;
+--bg:#1a0b2e;--card:#26123f;--ink:#fff6e8;--mute:#bba6d6;--line:#3d2160;
+--pk:#ff2e88;--or:#ff8a2b;--yl:#ffe14d;--ok:#3ddc84;--no:#3a2456;--blk:#0b0414}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:560px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-.row button,.row label{flex:1 1 140px;background:var(--bg);border:2px solid var(--line);font-weight:800;display:grid;place-content:center;min-height:48px;border-radius:14px;cursor:pointer;text-align:center}
-.row input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
-.note{font-size:14px;color:var(--mute);margin:10px 0 0}
-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin:4px 0 14px}
-h1{font-size:28px;white-space:nowrap;line-height:1.05;font-weight:900;margin:0;letter-spacing:-.02em}
-h2{font-size:20px;font-weight:800;margin:0 0 10px}
-.date{color:var(--mute);font-size:14px;white-space:nowrap}
-button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:14px}
-button:focus-visible,input:focus-visible{outline:3px solid var(--yl);outline-offset:2px}
-.hero{background:var(--or);color:#fff;border-radius:28px;padding:18px 18px 20px;box-shadow:0 14px 30px -18px #ff5a1f}
-.ring{position:relative;width:min(72vw,280px);aspect-ratio:1;margin:4px auto 10px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;
+ background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:6px 6px}
+.wrap{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+header{margin:4px 0 16px}
+h1{font-family:Bungee,Rubik,sans-serif;font-weight:400;font-size:clamp(27px,8.4vw,40px);line-height:1;margin:0;color:var(--yl);white-space:nowrap;
+ text-shadow:3px 3px 0 var(--pk),6px 6px 0 var(--blk);transform:rotate(-2deg);transform-origin:left}
+.tag{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
+.tag b{font-family:Bungee,sans-serif;font-weight:400;background:var(--pk);color:#fff;padding:2px 8px;border:2px solid var(--blk);transform:rotate(-1.5deg);font-size:13px}
+h2{font-family:Bungee,sans-serif;font-weight:400;font-size:19px;margin:0 0 10px;letter-spacing:.01em}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:10px}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--yl);outline-offset:2px}
+.hero{border:3px solid var(--blk);border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 var(--blk)}
+.scene{position:relative;padding:18px 0 8px;background:linear-gradient(#2b0f54 0%,#7a1f7a 38%,var(--pk) 62%,var(--or) 100%)}
+.scene>svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.ring{position:relative;width:min(66vw,250px);aspect-ratio:1;margin:0 auto}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring .t{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.time{font-size:clamp(46px,15vw,64px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.sub{font-size:14px;opacity:.9;margin-top:6px}
+.time{font-family:"Rubik Mono One",monospace;font-size:clamp(34px,11vw,46px);line-height:1;color:#fff;
+ text-shadow:3px 3px 0 var(--blk),-1px -1px 0 var(--blk),1px -1px 0 var(--blk),-1px 1px 0 var(--blk)}
+.sub{font-family:Bungee,sans-serif;font-size:14px;color:var(--yl);margin-top:8px;text-shadow:2px 2px 0 var(--blk)}
+.panel{background:var(--blk);padding:14px 14px 16px;border-top:3px solid var(--blk)}
+.lbl{font-family:Bungee,sans-serif;font-size:12px;color:var(--mute);text-align:center;margin:4px 0 8px;letter-spacing:.04em}
+.lbl+.chips{margin-bottom:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.chip{min-height:38px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:15px}
-.chip[aria-pressed=true]{background:#fff;color:var(--or)}
-.lbl{font-size:13px;font-weight:700;opacity:.9;text-align:center;margin:12px 0 6px}
-.ctl{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;margin-top:16px}
-.ctl button{min-height:58px;font-weight:800;font-size:17px;background:rgba(255,255,255,.18);color:#fff}
-.ctl .go{background:#fff;color:var(--or);font-size:19px}
-.ctl button:disabled{opacity:.4;cursor:default}
-.custom{display:none;gap:8px;margin-top:8px}
+.chip{min-height:38px;padding:0 13px;border-radius:6px;background:#2a1744;color:var(--ink);font-weight:700;font-size:15px;border:2px solid #4a2b70}
+.chip:nth-child(odd){transform:rotate(-1.5deg)}.chip:nth-child(even){transform:rotate(1.2deg)}
+.chip[aria-pressed=true]{background:var(--yl);color:var(--blk);border-color:var(--blk);box-shadow:3px 3px 0 var(--pk)}
+.ctl{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;margin-top:6px}
+.ctl button{min-height:58px;font-family:Bungee,sans-serif;font-size:15px;background:#2a1744;color:var(--ink);border:2px solid #4a2b70}
+.ctl .go{background:var(--yl);color:var(--blk);font-size:19px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--pk)}
+.ctl #save:not(:disabled){background:var(--ok);color:var(--blk);border-color:var(--blk)}
+.ctl button:active{transform:translate(2px,2px);box-shadow:none}
+.ctl button:disabled{opacity:.35;cursor:default}
+.custom{display:none;margin:-4px 0 12px}
 .custom.on{display:flex}
-.custom input{flex:1;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:0;min-height:44px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:16px}
+.custom input{flex:1;font:inherit;font-size:16px;padding:10px 14px;border-radius:8px;border:2px solid var(--yl);background:#2a1744;color:var(--ink);min-height:44px}
+.card{background:var(--card);border:3px solid var(--blk);border-radius:16px;padding:16px;margin-top:18px;box-shadow:5px 5px 0 var(--blk)}
 .today{display:flex;gap:10px}
-.today button{flex:1;font-weight:800;background:var(--bg);border:2px solid var(--line)}
-.today button[aria-pressed=true].y{background:var(--ok);border-color:var(--ok);color:#fff}
-.today button[aria-pressed=true].n{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.today button{flex:1;font-family:Bungee,sans-serif;font-size:clamp(11px,3.3vw,14px);padding:4px 6px;line-height:1.15;background:var(--bg);border:2px solid var(--line)}
+.today button[aria-pressed=true].y{background:var(--ok);border-color:var(--blk);color:var(--blk);box-shadow:3px 3px 0 var(--blk)}
+.today button[aria-pressed=true].n{background:var(--pk);border-color:var(--blk);color:#fff;box-shadow:3px 3px 0 var(--blk)}
 .sum{display:flex;gap:18px;margin:2px 0 12px;color:var(--mute);font-size:15px}
-.sum b{color:var(--ink);font-size:22px;font-weight:900;margin-right:4px}
+.sum b{color:var(--yl);font-family:"Rubik Mono One",monospace;font-weight:400;font-size:20px;margin-right:6px}
 ol{list-style:none;margin:0;padding:0}
-li.set{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.n{width:34px;height:34px;border-radius:50%;background:var(--or2);color:var(--or);display:grid;place-content:center;font-weight:900;font-size:15px}
+li.set{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:8px 0;border-top:2px dashed var(--line)}
+.n{width:36px;height:36px;border-radius:6px;background:var(--yl);color:var(--blk);display:grid;place-content:center;font-family:Bungee,sans-serif;font-size:15px;border:2px solid var(--blk);transform:rotate(-4deg)}
 .nm{font-weight:700}.nm small{display:block;color:var(--mute);font-weight:500;font-size:13px}
-.dur{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dur{font-family:"Rubik Mono One",monospace;font-size:15px;white-space:nowrap}
 .x{background:none;color:var(--mute);width:44px;font-size:22px}
 .empty{color:var(--mute);margin:6px 0 0}
-.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.calh button{width:44px;background:var(--bg);font-size:20px;font-weight:800}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px}
+.calh button{width:44px;background:var(--bg);font-size:20px;font-weight:800;border:2px solid var(--line)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
-.cal .wd{font-size:13px;color:var(--mute);font-weight:700}
-.cal button{min-height:42px;border-radius:12px;background:transparent;font-weight:700;font-size:15px;position:relative;padding:0}
+.cal .wd{font-size:12px;color:var(--mute);font-family:Bungee,sans-serif}
+.cal button{min-height:42px;border-radius:8px;background:transparent;font-weight:700;font-size:15px;padding:0}
 .cal .past{background:var(--no)}
-.cal .done{background:var(--ok);color:#fff}
-.cal .skip{background:var(--ink);color:var(--bg)}
-.cal .tod{outline:2px solid var(--or);outline-offset:-2px}
-.cal .sel{box-shadow:0 0 0 3px var(--yl)}
-.cal .fut{color:var(--mute);opacity:.6}
+.cal .done{background:var(--ok);color:var(--blk);border:2px solid var(--blk)}
+.cal .skip{background:var(--pk);color:#fff;border:2px solid var(--blk)}
+.cal .tod{outline:3px solid var(--yl);outline-offset:-3px}
+.cal .sel{box-shadow:3px 3px 0 var(--yl)}
+.cal .fut{color:var(--mute);opacity:.5}
 .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px;color:var(--mute)}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--blk)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stat{background:var(--bg);border-radius:16px;padding:12px}
-.stat b{display:block;font-size:26px;font-weight:900;line-height:1.1}
+.stat{background:var(--bg);border-radius:10px;padding:12px;border:2px solid var(--line)}
+.stat b{display:block;font-family:"Rubik Mono One",monospace;font-weight:400;font-size:clamp(17px,5.4vw,24px);line-height:1.2;color:var(--yl)}
 .stat span{font-size:13px;color:var(--mute)}
-.sync{font-size:13px;color:var(--mute);text-align:center;margin-top:18px}
-.back{background:var(--or2);color:var(--or);font-weight:800;padding:0 14px;min-height:38px;font-size:14px}
-@keyframes pop{50%{transform:scale(1.06)}}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row button,.row label{flex:1 1 140px;background:var(--bg);border:2px solid var(--line);font-weight:800;display:grid;place-content:center;min-height:48px;border-radius:10px;cursor:pointer;text-align:center}
+.row input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.sync{font-size:13px;color:var(--mute);text-align:center;margin-top:20px}
+.back{background:var(--yl);color:var(--blk);font-family:Bungee,sans-serif;padding:0 12px;min-height:38px;font-size:12px;border:2px solid var(--blk)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:9;transform:translate(-50%,160%) rotate(-3deg);transition:transform .35s cubic-bezier(.2,1.6,.4,1);
+ background:var(--yl);color:var(--blk);border:3px solid var(--blk);box-shadow:5px 5px 0 var(--pk);padding:10px 20px;text-align:center;pointer-events:none;white-space:nowrap}
+.toast.on{transform:translate(-50%,0) rotate(-3deg)}
+.toast b{display:block;font-family:Bungee,sans-serif;font-weight:400;font-size:22px;line-height:1.1}
+.toast span{font-size:14px;font-weight:700}
+@keyframes pop{50%{transform:scale(1.08)}}
 .flash{animation:pop .35s}
-@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}.toast{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>Dehn-Tagebuch</h1><span class="date" id="hdrDate"></span></header>
+<header>
+  <h1>Dehn-Tagebuch</h1>
+  <div class="tag"><b>Berlin</b><span>Jeden Tach dehnen · <span id="hdrDate"></span></span></div>
+</header>
 
 <section class="hero" aria-label="Stoppuhr">
-  <div class="ring">
-    <svg viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="7"/>
-      <circle id="arc" cx="50" cy="50" r="45" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="282.74" stroke-dashoffset="282.74"/>
+  <div class="scene">
+    <svg class="sky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe14d"/><stop offset="1" stop-color="#ff5a3c"/></linearGradient>
+        <clipPath id="sunCut"><rect x="0" y="0" width="400" height="200"/><rect x="0" y="204" width="400" height="6"/><rect x="0" y="214" width="400" height="5"/><rect x="0" y="223" width="400" height="4"/><rect x="0" y="231" width="400" height="3"/></clipPath>
+        <pattern id="win" width="9" height="10" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="4" height="4" fill="#ffe14d" opacity=".75"/></pattern>
+        <pattern id="win2" width="9" height="10" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="4" height="4" fill="#ff8a2b" opacity=".45"/></pattern>
+      </defs>
+      <g fill="#fff" opacity=".7"><circle cx="40" cy="30" r="1.2"/><circle cx="90" cy="60" r="1"/><circle cx="150" cy="22" r="1.4"/><circle cx="350" cy="40" r="1.1"/><circle cx="380" cy="90" r="1"/><circle cx="20" cy="110" r="1"/></g>
+      <circle cx="200" cy="215" r="74" fill="url(#sun)" clip-path="url(#sunCut)"/>
+      <g fill="#1a0b2e">
+        <rect x="-5" y="228" width="58" height="80"/><rect x="48" y="246" width="40" height="60"/>
+        <rect x="88" y="236" width="30" height="70"/><rect x="250" y="240" width="46" height="70"/>
+        <rect x="292" y="222" width="38" height="90"/><rect x="330" y="248" width="80" height="60"/>
+        <!-- Fernsehturm -->
+        <rect x="355" y="96" width="2" height="22"/><path d="M352 118h8l2 30h-12z"/><circle cx="356" cy="160" r="14"/><rect x="349" y="150" width="14" height="4" fill="#2b0f54"/>
+        <path d="M352 172h8l4 80h-16z"/>
+        <!-- Brücke mit Türmen -->
+        <path d="M118 270h132v40H118z"/><rect x="146" y="236" width="14" height="36"/><rect x="208" y="236" width="14" height="36"/>
+        <path d="M144 236l9-10 9 10zM206 236l9-10 9 10z"/>
+      </g>
+      <path d="M124 290a12 12 0 0 1 24 0zM160 290a12 12 0 0 1 24 0zM196 290a12 12 0 0 1 24 0zM232 290a12 12 0 0 1 14 0z" fill="#7a1f7a"/>
+      <rect x="-5" y="228" width="58" height="80" fill="url(#win)"/><rect x="292" y="222" width="38" height="90" fill="url(#win)"/>
+      <rect x="48" y="246" width="40" height="60" fill="url(#win2)"/><rect x="250" y="240" width="46" height="70" fill="url(#win2)"/><rect x="330" y="248" width="80" height="60" fill="url(#win2)"/>
     </svg>
-    <div class="t"><div class="time" id="time" aria-live="off">0:00.0</div><div class="sub" id="sub">Satz 1</div></div>
+    <div class="ring">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="rgba(11,4,20,.72)" stroke="#0b0414" stroke-width="3"/>
+        <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="7"/>
+        <circle id="arc" cx="50" cy="50" r="40" fill="none" stroke="#ffe14d" stroke-width="7" stroke-linecap="butt" stroke-dasharray="251.33" stroke-dashoffset="251.33"/>
+      </svg>
+      <div class="t"><div class="time" id="time" aria-live="off">0:00.0</div><div class="sub" id="sub">Satz 1</div></div>
+    </div>
   </div>
-  <div class="lbl">Körperbereich</div>
-  <div class="chips" id="areas"></div>
-  <div class="custom" id="customBox"><input id="customIn" maxlength="30" placeholder="Eigene Übung, z. B. Spagat" aria-label="Eigene Übung"></div>
-  <div class="lbl">Ziel pro Satz (Signal)</div>
-  <div class="chips" id="goals"></div>
-  <div class="ctl">
-    <button id="reset">Zurück</button>
-    <button id="go" class="go">Start</button>
-    <button id="save" disabled>Satz ✓</button>
+  <div class="panel">
+    <div class="lbl">Körperbereich</div>
+    <div class="chips" id="areas"></div>
+    <div class="custom" id="customBox"><input id="customIn" maxlength="30" placeholder="Eigene Übung, z. B. Spagat" aria-label="Eigene Übung"></div>
+    <div class="lbl">Ziel pro Satz (Signal)</div>
+    <div class="chips" id="goals"></div>
+    <div class="ctl">
+      <button id="reset">Reset</button>
+      <button id="go" class="go">Start</button>
+      <button id="save" disabled>Satz ✓</button>
+    </div>
   </div>
 </section>
 
 <section class="card">
-  <div class="calh" style="margin-bottom:10px">
+  <div class="calh" style="margin-bottom:12px">
     <h2 style="margin:0" id="dayTitle">Heute</h2>
     <button class="back" id="toToday" hidden>Zu heute</button>
   </div>
@@ -128,19 +174,19 @@ li.set{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-item
   </div>
   <div class="sum" style="margin-top:14px"><span><b id="cnt">0</b>Sätze</span><span><b id="tot">0:00</b>gesamt</span></div>
   <ol id="sets"></ol>
-  <p class="empty" id="empty">Noch keine Sätze. Starte die Stoppuhr und tippe nach dem Satz auf „Satz ✓“.</p>
+  <p class="empty" id="empty">Noch nüscht jemacht. Uhr an, dehnen, dann auf „Satz ✓“ drücken.</p>
 </section>
 
 <section class="card">
   <div class="calh"><button id="prev" aria-label="Vorheriger Monat">‹</button><h2 style="margin:0" id="mon"></h2><button id="next" aria-label="Nächster Monat">›</button></div>
   <div class="cal" id="cal"></div>
-  <div class="legend"><span><i style="background:var(--ok)"></i>gedehnt</span><span><i style="background:var(--ink)"></i>nicht gedehnt</span><span><i style="background:var(--no)"></i>kein Eintrag</span></div>
+  <div class="legend"><span><i style="background:var(--ok)"></i>gedehnt</span><span><i style="background:var(--pk)"></i>nicht gedehnt</span><span><i style="background:var(--no)"></i>kein Eintrag</span></div>
 </section>
 
 <section class="card">
-  <h2>Dranbleiben</h2>
+  <h2>Deine Serie</h2>
   <div class="stats">
-    <div class="stat"><b id="streak">0</b><span>Tage in Folge</span></div>
+    <div class="stat"><b id="streak">0</b><span>Tage am Stück</span></div>
     <div class="stat"><b id="m30">0/30</b><span>letzte 30 Tage</span></div>
     <div class="stat"><b id="avg">0:00</b><span>Ø pro Satz</span></div>
   </div>
@@ -153,9 +199,9 @@ li.set{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-item
   </div>
   <p class="note" id="bnote">Deine Einträge liegen nur auf diesem Handy. Speichere ab und zu ein Backup, zum Beispiel bevor du das Handy wechselst.</p>
 </section>
-<p class="sync" id="sync">Gespeichert auf diesem Handy · funktioniert auch offline</p>
+<p class="sync" id="sync">Jespeichert uff diesem Handy · läuft ooch offline</p>
 </div>
-
+<div class="toast" id="toast" role="status" aria-live="polite"><b id="toastB"></b><span id="toastS"></span></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -225,8 +271,8 @@ function tick(){
   const dis=ms<1000; if($('save').disabled!==dis)$('save').disabled=dis;
   const span=w.goal?w.goal*1000:60000;
   const p=w.goal?Math.min(ms/span,1):(ms%span)/span;
-  $('arc').setAttribute('stroke-dashoffset',(282.74*(1-p)).toFixed(2));
-  if(w.goal&&ms>=w.goal*1000&&!beeped&&running()){beeped=true;beep();$('time').classList.add('flash');$('sub').textContent='Ziel erreicht!'}
+  $('arc').setAttribute('stroke-dashoffset',(251.33*(1-p)).toFixed(2));
+  if(w.goal&&ms>=w.goal*1000&&!beeped&&running()){beeped=true;beep();$('time').classList.add('flash');$('sub').textContent='Ziel jeschafft!';toast('Ziel jeschafft!',fmt(ms)+' – weiter so')}
   requestAnimationFrame(tick);
 }
 function ctl(){
@@ -250,7 +296,14 @@ $('save').onclick=()=>{
   if(d.done===false)d.done=null;
   w.start=0;w.acc=0;beeped=false;$('time').classList.remove('flash');saveW();
   sel=k;view=new Date();view.setDate(1);touch(k);
+  const lines=['Jut jemacht!','Läuft bei dir!','Stark, Atze!','Weiter so!'];
+  toast(lines[(d.sets.length-1)%lines.length],'Satz '+d.sets.length+' · '+name+' · '+fmt(ms));
 };
+let tT=0;
+function toast(b,s){
+  $('toastB').textContent=b;$('toastS').textContent=s;
+  $('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),2200);
+}
 
 function chips(){
   $('areas').innerHTML=AREAS.map(a=>`<button class="chip" aria-pressed="${a===w.area}" data-a="${a}">${a}</button>`).join('');
@@ -281,7 +334,7 @@ $('cal').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||b.classList.con
 
 function render(){
   const today=key(new Date()), td=new Date();
-  $('hdrDate').textContent=td.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+  $('hdrDate').textContent=td.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'});
   const d=days[sel]||{done:null,sets:[]};
   const sd=parse(sel);
   $('dayTitle').textContent=sel===today?'Heute':sd.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'});
@@ -293,7 +346,7 @@ function render(){
   $('cnt').textContent=sets.length;
   $('tot').textContent=fmt(sets.reduce((a,s)=>a+s.ms,0));
   $('empty').hidden=sets.length>0;
-  $('empty').textContent=sel===today?'Noch keine Sätze. Starte die Stoppuhr und tippe nach dem Satz auf „Satz ✓“.':'An diesem Tag wurden keine Sätze gespeichert.';
+  $('empty').textContent=sel===today?'Noch nüscht jemacht. Uhr an, dehnen, dann auf „Satz ✓“ drücken.':'An diesem Tag wurden keine Sätze gespeichert.';
   $('sets').innerHTML=sets.map((s,i)=>`<li class="set"><span class="n">${i+1}</span><span class="nm">${esc(s.name)}<small>${new Date(s.at).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr</small></span><span class="dur">${fmt(s.ms)}</span><button class="x" data-del="${esc(s.id)}" aria-label="Satz ${i+1} löschen">×</button></li>`).join('');
 
   // calendar
